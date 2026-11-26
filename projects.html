@@ -1,0 +1,1662 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Selected projects in Information Technology, IoT, Artificial Intelligence, Computer Vision, and Administration."
+    />
+    <title>Projects | Portfolio</title>
+
+    <!-- Ganti nama file ini jika stylesheet utama index.html kamu bukan style.css.
+       File utama dipanggil agar font, variabel warna, dan gaya global website tetap digunakan. -->
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* =========================================================
+       PROJECTS PAGE
+       Warna memakai CSS variables bila tersedia dari stylesheet
+       utama. Ubah fallback di bawah jika palet website berbeda.
+       ========================================================= */
+      :root {
+        --projects-bg: var(--bg-color, #0b0f16);
+        --projects-surface: var(--card-bg, #111823);
+        --projects-surface-2: var(--surface-color, #172230);
+        --projects-text: var(--text-color, #edf2f7);
+        --projects-muted: var(--muted-color, #9aa8b8);
+        --projects-accent: var(--accent-color, #73d2de);
+        --projects-border: var(--border-color, rgba(255, 255, 255, 0.11));
+        --projects-radius: 18px;
+        --projects-shadow: 0 18px 50px rgba(0, 0, 0, 0.22);
+      }
+
+      .projects-page {
+        min-height: 100vh;
+        color: var(--projects-text);
+        background: var(--projects-bg);
+        overflow-x: clip;
+      }
+
+      .projects-page *,
+      .projects-page *::before,
+      .projects-page *::after {
+        box-sizing: border-box;
+      }
+
+      .projects-container {
+        width: min(1120px, calc(100% - 48px));
+        margin-inline: auto;
+      }
+
+      /* Header / navigation */
+      .projects-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        border-bottom: 1px solid var(--projects-border);
+        background: color-mix(in srgb, var(--projects-bg) 88%, transparent);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+      }
+
+      .projects-nav {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+      }
+
+      .projects-brand {
+        color: var(--projects-text);
+        text-decoration: none;
+        font-size: 0.96rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+      }
+
+      .projects-brand span {
+        color: var(--projects-accent);
+      }
+
+      .projects-nav-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(16px, 3vw, 32px);
+      }
+
+      .projects-nav-links a {
+        color: var(--projects-muted);
+        text-decoration: none;
+        font-size: 0.84rem;
+        font-weight: 650;
+        letter-spacing: 0.035em;
+        transition: color 180ms ease;
+      }
+
+      .projects-nav-links a:hover,
+      .projects-nav-links a[aria-current="page"] {
+        color: var(--projects-accent);
+      }
+
+      /* Intro */
+      .projects-hero {
+        position: relative;
+        padding: clamp(76px, 11vw, 132px) 0 68px;
+        border-bottom: 1px solid var(--projects-border);
+        isolation: isolate;
+
+        /* Background image khusus Projects & Experiments */
+        background:
+          linear-gradient(
+            90deg,
+            rgba(5, 10, 18, 0.9) 0%,
+            rgba(5, 10, 18, 0.75) 50%,
+            rgba(5, 10, 18, 0.45) 100%
+          ),
+          url("assets/images/profil/background.jpeg");
+
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+      }
+
+      .projects-hero::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        width: min(560px, 75vw);
+        height: min(420px, 60vw);
+        right: -10%;
+        top: -8%;
+        background: radial-gradient(
+          ellipse,
+          color-mix(in srgb, var(--projects-accent) 14%, transparent),
+          transparent 68%
+        );
+        pointer-events: none;
+      }
+
+      .projects-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 20px;
+        color: var(--projects-accent);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.19em;
+        text-transform: uppercase;
+      }
+
+      .projects-eyebrow::before {
+        content: "";
+        width: 28px;
+        height: 1px;
+        background: currentColor;
+      }
+
+      .projects-hero h1 {
+        max-width: 780px;
+        margin: 0;
+        font-size: clamp(2.6rem, 7vw, 5.4rem);
+        line-height: 0.99;
+        letter-spacing: -0.065em;
+        font-weight: 850;
+      }
+
+      .projects-hero h1 span {
+        color: var(--projects-accent);
+      }
+
+      .projects-intro {
+        max-width: 650px;
+        margin: 26px 0 0;
+        color: var(--projects-muted);
+        font-size: clamp(0.98rem, 1.7vw, 1.1rem);
+        line-height: 1.85;
+      }
+
+      .projects-hero-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 30px;
+      }
+
+      .projects-meta-chip {
+        padding: 8px 12px;
+        border: 1px solid var(--projects-border);
+        border-radius: 999px;
+        color: var(--projects-muted);
+        background: color-mix(
+          in srgb,
+          var(--projects-surface) 75%,
+          transparent
+        );
+        font-size: 0.76rem;
+        font-weight: 650;
+      }
+
+      /* Project list */
+      .projects-section {
+        padding: 72px 0 96px;
+      }
+
+      .projects-section-heading {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+      }
+
+      .projects-section-heading .projects-eyebrow {
+        margin-bottom: 12px;
+      }
+
+      .projects-section-heading h2 {
+        margin: 0;
+        font-size: clamp(1.8rem, 4vw, 2.65rem);
+        letter-spacing: -0.045em;
+      }
+
+      .projects-count {
+        color: var(--projects-muted);
+        font-size: 0.82rem;
+        white-space: nowrap;
+      }
+
+      .projects-filters {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-bottom: 28px;
+      }
+
+      .projects-filter {
+        appearance: none;
+        border: 1px solid var(--projects-border);
+        border-radius: 999px;
+        padding: 10px 15px;
+        color: var(--projects-muted);
+        background: transparent;
+        font: inherit;
+        font-size: 0.8rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          color 180ms ease,
+          border-color 180ms ease,
+          background 180ms ease;
+      }
+
+      .projects-filter:hover,
+      .projects-filter.is-active {
+        color: var(--projects-bg);
+        border-color: var(--projects-accent);
+        background: var(--projects-accent);
+      }
+
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .project-card {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        border: 1px solid var(--projects-border);
+        border-radius: var(--projects-radius);
+        background: var(--projects-surface);
+        box-shadow: var(--projects-shadow);
+        transition:
+          transform 220ms ease,
+          border-color 220ms ease;
+      }
+
+      .project-card:hover {
+        transform: translateY(-5px);
+        border-color: color-mix(
+          in srgb,
+          var(--projects-accent) 55%,
+          var(--projects-border)
+        );
+      }
+
+      .project-cover {
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        padding: 0;
+        overflow: hidden;
+        border: 0;
+        background: linear-gradient(
+          135deg,
+          var(--projects-surface-2),
+          var(--projects-bg)
+        );
+        cursor: zoom-in;
+        text-align: left;
+      }
+
+      .project-cover img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition:
+          transform 450ms ease,
+          opacity 180ms ease;
+      }
+
+      .project-cover:hover img {
+        transform: scale(1.045);
+      }
+
+      .project-cover-fallback {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        color: var(--projects-muted);
+        text-align: center;
+        background:
+          radial-gradient(
+            circle at 75% 20%,
+            color-mix(in srgb, var(--projects-accent) 18%, transparent),
+            transparent 35%
+          ),
+          linear-gradient(135deg, var(--projects-surface-2), var(--projects-bg));
+      }
+
+      .project-cover-fallback strong {
+        display: block;
+        color: var(--projects-text);
+        font-size: clamp(1rem, 2.4vw, 1.4rem);
+        letter-spacing: -0.035em;
+      }
+
+      .project-cover-fallback span {
+        display: block;
+        margin-top: 8px;
+        font-size: 0.72rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .project-cover.has-image .project-cover-fallback {
+        display: none;
+      }
+
+      .project-cover-hint {
+        position: absolute;
+        right: 14px;
+        bottom: 14px;
+        z-index: 2;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 11px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 999px;
+        color: #fff;
+        background: rgba(0, 0, 0, 0.58);
+        font-size: 0.7rem;
+        font-weight: 750;
+        letter-spacing: 0.035em;
+        pointer-events: none;
+      }
+
+      .project-card-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 23px;
+      }
+
+      .project-card-topline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .project-category {
+        color: var(--projects-accent);
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .project-index {
+        color: var(--projects-muted);
+        font-size: 0.75rem;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .project-card h3 {
+        margin: 0;
+        color: var(--projects-text);
+        font-size: clamp(1.18rem, 2vw, 1.48rem);
+        letter-spacing: -0.035em;
+        line-height: 1.25;
+      }
+
+      .project-description {
+        margin: 13px 0 18px;
+        color: var(--projects-muted);
+        font-size: 0.9rem;
+        line-height: 1.75;
+      }
+
+      .project-tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        margin-top: auto;
+      }
+
+      .project-tech span {
+        padding: 6px 9px;
+        border: 1px solid var(--projects-border);
+        border-radius: 6px;
+        color: var(--projects-muted);
+        font-size: 0.7rem;
+        font-weight: 650;
+      }
+
+      .project-media-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin-top: 20px;
+        padding-top: 17px;
+        border-top: 1px solid var(--projects-border);
+      }
+
+      .project-media-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 36px;
+        padding: 8px 11px;
+        border: 1px solid var(--projects-border);
+        border-radius: 8px;
+        color: var(--projects-text);
+        background: var(--projects-surface-2);
+        font: inherit;
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition:
+          border-color 180ms ease,
+          color 180ms ease,
+          transform 180ms ease;
+      }
+
+      .project-media-button:hover {
+        color: var(--projects-accent);
+        border-color: var(--projects-accent);
+        transform: translateY(-1px);
+      }
+
+      .project-media-button .media-symbol {
+        color: var(--projects-accent);
+        font-size: 0.95rem;
+        line-height: 1;
+      }
+
+      .projects-note {
+        margin-top: 24px;
+        padding: 17px 19px;
+        border-left: 2px solid var(--projects-accent);
+        color: var(--projects-muted);
+        background: color-mix(
+          in srgb,
+          var(--projects-surface) 80%,
+          transparent
+        );
+        font-size: 0.82rem;
+        line-height: 1.7;
+      }
+
+      .projects-cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 22px;
+        margin-top: 76px;
+        padding: clamp(24px, 4vw, 38px);
+        border: 1px solid var(--projects-border);
+        border-radius: var(--projects-radius);
+        background: linear-gradient(
+          120deg,
+          var(--projects-surface),
+          color-mix(in srgb, var(--projects-accent) 7%, var(--projects-surface))
+        );
+      }
+
+      .projects-cta h2 {
+        margin: 0 0 8px;
+        font-size: clamp(1.25rem, 3vw, 1.8rem);
+        letter-spacing: -0.04em;
+      }
+
+      .projects-cta p {
+        margin: 0;
+        color: var(--projects-muted);
+        font-size: 0.88rem;
+        line-height: 1.6;
+      }
+
+      .projects-cta-link {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        min-height: 44px;
+        padding: 0 17px;
+        border: 1px solid var(--projects-accent);
+        border-radius: 999px;
+        color: var(--projects-bg);
+        background: var(--projects-accent);
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 800;
+        transition:
+          transform 180ms ease,
+          opacity 180ms ease;
+      }
+
+      .projects-cta-link:hover {
+        transform: translateY(-2px);
+        opacity: 0.9;
+      }
+
+      .projects-footer {
+        padding: 24px 0 30px;
+        border-top: 1px solid var(--projects-border);
+        color: var(--projects-muted);
+        font-size: 0.76rem;
+        text-align: center;
+      }
+
+      /* Image / video preview overlay */
+      .project-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 64px 20px 28px;
+        background: rgba(3, 7, 12, 0.94);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+      .project-lightbox.is-open {
+        display: flex;
+      }
+
+      .project-lightbox-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: auto;
+        max-width: 100%;
+        max-height: 100%;
+      }
+
+      .project-lightbox-media {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: min(94vw, 1440px);
+        max-height: 82vh;
+        object-fit: contain;
+        border-radius: 8px;
+        box-shadow: 0 18px 65px rgba(0, 0, 0, 0.45);
+      }
+
+      .project-lightbox-media[hidden] {
+        display: none !important;
+      }
+
+      .project-lightbox video.project-lightbox-media {
+        width: min(94vw, 1200px);
+        height: auto;
+        background: #000;
+      }
+
+      .project-lightbox-caption {
+        display: block;
+        width: min(94vw, 1200px);
+        margin: 12px auto 0;
+        color: var(--projects-text);
+        font-size: 0.9rem;
+        line-height: 1.6;
+        text-align: center;
+      }
+
+      .project-lightbox-close {
+        position: absolute;
+        top: 17px;
+        right: 22px;
+        z-index: 2;
+        display: grid;
+        place-items: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        border-radius: 50%;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.09);
+        font: inherit;
+        font-size: 1.7rem;
+        line-height: 1;
+        cursor: pointer;
+      }
+
+      .project-lightbox-close:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .project-lightbox-error {
+        display: none;
+        max-width: 520px;
+        padding: 24px;
+        color: #fff;
+        text-align: center;
+        line-height: 1.6;
+      }
+
+      .project-lightbox-error.is-visible {
+        display: block;
+      }
+
+      .project-card.is-hidden {
+        display: none;
+      }
+
+      @media (max-width: 760px) {
+        .projects-container {
+          width: min(100% - 32px, 560px);
+        }
+        .projects-nav {
+          min-height: 66px;
+        }
+        .projects-nav-links {
+          gap: 14px;
+        }
+        .projects-nav-links a {
+          font-size: 0.76rem;
+        }
+        .projects-grid {
+          grid-template-columns: 1fr;
+          gap: 17px;
+        }
+        .projects-section {
+          padding: 56px 0 72px;
+        }
+        .projects-cta {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .projects-cta-link {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 430px) {
+        .projects-nav {
+          align-items: flex-start;
+          flex-direction: column;
+          justify-content: center;
+          gap: 9px;
+          padding: 12px 0;
+        }
+        .projects-nav-links {
+          width: 100%;
+          justify-content: space-between;
+        }
+        .projects-hero {
+          padding-top: 64px;
+        }
+        .projects-section-heading {
+          align-items: flex-start;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .project-card-body {
+          padding: 19px;
+        }
+        .project-lightbox {
+          padding-inline: 10px;
+        }
+        .project-lightbox-close {
+          top: 10px;
+          right: 12px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .projects-page *,
+        .projects-page *::before,
+        .projects-page *::after {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+
+      /* Video silent notification */
+      .video-sound-notice {
+        width: min(94vw, 1200px);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-top: 14px;
+        padding: 14px 18px;
+        border: 1px solid var(--projects-border);
+        border-radius: 12px;
+        background: var(--projects-surface);
+        color: var(--projects-text);
+      }
+
+      .video-sound-notice[hidden] {
+        display: none !important;
+      }
+
+      .video-sound-message {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .sound-icon {
+        font-size: 1.5rem;
+      }
+
+      .video-sound-message strong {
+        font-size: 0.85rem;
+      }
+
+      .video-sound-message p {
+        margin: 4px 0 0;
+        color: var(--projects-muted);
+        font-size: 0.76rem;
+        line-height: 1.5;
+      }
+
+      #enableVideoSound {
+        flex-shrink: 0;
+        padding: 10px 15px;
+        border: 0;
+        border-radius: 7px;
+        background: var(--projects-accent);
+        color: #081018;
+        font-size: 0.72rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+      }
+
+      #enableVideoSound:hover {
+        opacity: 0.8;
+      }
+
+      @media (max-width: 600px) {
+        .video-sound-notice {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        #enableVideoSound {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="projects-page">
+      <!-- NAVBAR: sesuaikan nama/logo dan tautan dengan navbar index.html -->
+      <header class="projects-header">
+        <nav
+          class="projects-nav projects-container"
+          aria-label="Navigasi utama"
+        >
+          <a class="projects-brand" href="projects.html"
+            >ALMIFTAHNz<span>.</span></a
+          >
+          <div class="projects-nav-links">
+            <a href="index.html">HOME</a>
+            <a href="projects.html" aria-current="page">PROJECTS</a>
+            <a href="projects.html">CONTACT</a>
+          </div>
+        </nav>
+      </header>
+
+      <main>
+        <!-- INTRO -->
+        <section class="projects-hero">
+          <div class="projects-container">
+            <p class="projects-eyebrow">Portofolio / Projek yang ditangani</p>
+            <h1>Projects &amp; <span>Experiments.</span></h1>
+            <p class="projects-intro">
+              Kumpulan proyek yang merepresentasikan pengalaman dalam membangun
+              solusi berbasis teknologi informasi, Internet of Things,
+              Artificial Intelligence, Computer Vision, serta pengolahan data.
+            </p>
+            <div class="projects-hero-meta" aria-label="Bidang keahlian">
+              <span class="projects-meta-chip">Internet of Things</span>
+              <span class="projects-meta-chip">Artificial Intelligence</span>
+              <span class="projects-meta-chip">Computer Vision</span>
+              <span class="projects-meta-chip">Machine Learning</span>
+              <span class="projects-meta-chip">Data &amp; Administration</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROJECT GALLERY -->
+        <section class="projects-section" id="project-list">
+          <div class="projects-container">
+            <div class="projects-section-heading">
+              <div>
+                <p class="projects-eyebrow">Arsip Projek</p>
+                <h2>Projek Pilihan</h2>
+              </div>
+              <span class="projects-count" id="projectsCount">6 projects</span>
+            </div>
+
+            <!-- Filter kategori -->
+            <div
+              class="projects-filters"
+              role="group"
+              aria-label="Filter kategori proyek"
+            >
+              <button
+                class="projects-filter is-active"
+                type="button"
+                data-filter="all"
+                aria-pressed="true"
+              >
+                All Projects
+              </button>
+              <button
+                class="projects-filter"
+                type="button"
+                data-filter="iot"
+                aria-pressed="false"
+              >
+                IoT
+              </button>
+              <button
+                class="projects-filter"
+                type="button"
+                data-filter="ai"
+                aria-pressed="false"
+              >
+                AI &amp; Computer Vision
+              </button>
+              <button
+                class="projects-filter"
+                type="button"
+                data-filter="ml"
+                aria-pressed="false"
+              >
+                Machine Learning
+              </button>
+              <button
+                class="projects-filter"
+                type="button"
+                data-filter="admin"
+                aria-pressed="false"
+              >
+                Data &amp; Administration
+              </button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid">
+              <!-- PROJECT 01: BMI IoT -->
+              <article class="project-card" data-category="iot">
+                <button
+                  class="project-cover"
+                  type="button"
+                  data-preview-type="image"
+                  data-src="assets/images/work/BMI1.jpeg"
+                  data-caption="Rancangan Sistem pengukuran berat dan tinggi badan berbasis IoT untuk perhitungan BMI."
+                  aria-label="Perbesar gambar proyek BMI IoT"
+                >
+                  <span class="project-cover-fallback"
+                    ><span
+                      ><strong>BMI IoT Monitoring</strong>Cover image belum
+                      ditambahkan</span
+                    ></span
+                  >
+                  <img
+                    src="assets/images/work/BMI1.jpeg"
+                    alt="Dokumentasi perangkat pengukuran BMI berbasis IoT"
+                    loading="lazy"
+                  />
+                  <span class="project-cover-hint">🔎 Perbesar gambar</span>
+                </button>
+                <div class="project-card-body">
+                  <div class="project-card-topline">
+                    <span class="project-category">Internet of Things</span>
+                    <span class="project-index">01 / 06</span>
+                  </div>
+                  <h3>IoT-Based Body Mass Index Monitoring</h3>
+                  <p class="project-description">
+                    Ini adalah perangkat penghitung berat badan dan juga
+                    menghitung tinggi badan manusia, sebenarnya alat ini sudah
+                    ada diperjual belikan dengan harga yang sangat mahal.
+                    Padahal pembuatan alat ini bahkan tidak sampai setengah
+                    harga alat yang diperjual belikan.
+                  </p>
+                  <p class="project-description">
+                    Lalu tujuannya apa?, alat ini diciptaka untuk mengetahui
+                    bagaimana cara kerja alatnya, lalu bagaimana cara
+                    merakitnya, dan yang terbarukan dari alat lainnya adalah
+                    alat ini dapat mencatat tinggi dan berat badan manusia
+                    kedalam database sebagai catatan yang dapat dilihat /
+                    sebagai record pemantauan berat dan tinggi badan kita atau
+                    keluarga kita.
+                  </p>
+                  <div class="project-tech">
+                    <span>ESP32</span><span>HX711</span><span>HC-SR04</span
+                    ><span>IoT</span><span>Mobile App</span>
+                  </div>
+                  <div class="project-media-list">
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="image"
+                      data-src="assets/images/work/BMI2.jpeg"
+                      data-caption="Dokumentasi perangkat keras sistem BMI IoT."
+                    >
+                      <span class="media-symbol">➀ Photo</span> Foto perangkat
+                    </button>
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="image"
+                      data-src="assets/images/work/BMI3.jpeg"
+                      data-caption="Tampilan aplikasi mobile sistem BMI IoT."
+                    >
+                      <span class="media-symbol">➀ Photo</span> Tampilan website
+                    </button>
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="video"
+                      data-src="assets/images/work/BMI Video.mp4"
+                      data-caption="Demo implementasi sistem BMI IoT."
+                    >
+                      <span class="media-symbol">➀ Video</span> Video demo
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PROJECT 02: Fruit shelf-life -->
+              <article class="project-card" data-category="iot ml">
+                <button
+                  class="project-cover"
+                  type="button"
+                  data-preview-type="image"
+                  data-src="assets/images/work/FRUIT1.jpeg"
+                  data-caption="Rancangan dasar pembuatan alat pemantauan estimasi buah."
+                  aria-label="Perbesar gambar proyek pemantauan masa simpan buah"
+                >
+                  <span class="project-cover-fallback"
+                    ><span
+                      ><strong>Fruit Shelf-Life Monitoring</strong>Cover image
+                      belum ditambahkan</span
+                    ></span
+                  >
+                  <img
+                    src="assets/images/work/FRUIT1.jpeg"
+                    alt="Dokumentasi sistem pemantauan masa simpan buah"
+                    loading="lazy"
+                  />
+                  <span class="project-cover-hint">🔎 Perbesar gambar</span>
+                </button>
+                <div class="project-card-body">
+                  <div class="project-card-topline">
+                    <span class="project-category"
+                      >IoT &amp; Machine Learning</span
+                    >
+                    <span class="project-index">02 / 06</span>
+                  </div>
+                  <h3>Fruit Shelf-Life Monitoring</h3>
+                  <p class="project-description">
+                    Mengambil permasalahan yang sering terjadi di dalam dunia
+                    ekspor dan impor buah, yang mana gampang sekali terjadinya
+                    pembusukan pada saat pengiriman. Kejadian ini dapat
+                    merugikan kedua belah pihak antara supplier/seller dan juga
+                    buyer.
+                  </p>
+                  <p class="project-description">
+                    Dari permasalahan tersebut alat ini ada dalam bentuk
+                    prototype untuk mengetahui apakah buah yang dikirim dan
+                    sampai di lokasi yang ditentukan masih baik untuk
+                    dikonsumsi, tidak hanya itu saja. Didalam perangkat ini
+                    ditamkan sebuah model pintar (machine learning) yang mana
+                    dapat mengetahui berapa lama lagi buah itu dapat mengalami
+                    pembusukan permanent, jadi tidak hanya sekedar membaca aroma
+                    buah dan suhu sekitar tetapi dapat memprediksi masa depan
+                    dan menentukan apakah buah masih layak atau tidak.
+                  </p>
+                  <div class="project-tech">
+                    <span>ESP32</span><span>DHT11</span><span>Gas Sensor</span
+                    ><span>SVR</span><span>MySQL</span>
+                  </div>
+                  <div class="project-media-list">
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="image"
+                      data-src="assets/images/work/FRUIT2.jpeg"
+                      data-caption="Perangkat sensor pemantauan kondisi buah."
+                    >
+                      <span class="media-symbol">➀ Photo</span> Foto perangkat
+                    </button>
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="image"
+                      data-src="assets/images/work/FRUIT3.jpeg"
+                      data-caption="Dashboard pemantauan data sensor."
+                    >
+                      <span class="media-symbol">➀ Photo</span> Dashboard
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PROJECT 03: VisionGuard YOLOv7 -->
+              <article class="project-card" data-category="ai">
+                <button
+                  class="project-cover"
+                  type="button"
+                  data-preview-type="image"
+                  data-src="assets/images/work/CCTV2.jpeg"
+                  data-caption="VisionGuard: Alur sistem pemantauan dan deteksi manusia berbasis YOLOv7."
+                  aria-label="Perbesar gambar proyek VisionGuard"
+                >
+                  <span class="project-cover-fallback"
+                    ><span
+                      ><strong>VisionGuard</strong>Cover image belum
+                      ditambahkan</span
+                    ></span
+                  >
+                  <img
+                    src="assets/images/work/CCTV2.jpeg"
+                    alt="Dokumentasi sistem VisionGuard berbasis computer vision"
+                    loading="lazy"
+                  />
+                  <span class="project-cover-hint">🔎 Perbesar gambar</span>
+                </button>
+                <div class="project-card-body">
+                  <div class="project-card-topline">
+                    <span class="project-category"
+                      >Artificial Intelligence</span
+                    >
+                    <span class="project-index">03 / 06</span>
+                  </div>
+                  <h3>VisionGuard — Human Detection & Region of Interest</h3>
+                  <p class="project-description">
+                    Sistem ini dibangun berdasarkan banyak nya objek yang hanya
+                    sekedar terdeteksi oleh kamera CCTV, setiap objek hanya
+                    terdeteksi tanpa tau dimana objek tersebut berada.
+                    Penelitian sistem ini dibangun karena untuk mengetahui mana
+                    saja area yang benar-benar private dan tidak boleh dilewati
+                    objek orang.
+                  </p>
+                  <p class="project-description">
+                    Penambahan fitur ROI <i>(Region Of Interest)</i> ini
+                    menggunakan model Python dan terintegrasi dengan kamera CCTV
+                    langsung, jadi setiap adanya objek orang yang melewati area
+                    yang ditandai akan ada peringatan lalu akan tercatat masuk
+                    kedalam database sebagai catatan keamanan/track record
+                    sistem.
+                  </p>
+                  <div class="project-tech">
+                    <span>YOLOv7</span><span>Python</span
+                    ><span>Computer Vision</span><span>MySQL</span
+                    ><span>go2rtc</span>
+                  </div>
+                  <div class="project-media-list">
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="image"
+                      data-src="assets/images/work/CCTV1.jpeg"
+                      data-caption="Perangkat yang digunakan dipenelitian ini ada CCTV dan Laptop Sebagai server."
+                    >
+                      <span class="media-symbol">➀ Photo</span> Foto Perangkat
+                    </button>
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="video"
+                      data-src="assets/images/work/CCTV4.mp4"
+                      data-caption="Tampilan dashboard pemantauan VisionGuard. Pengambilan video menggunakan video Note dari WA"
+                    >
+                      <span class="media-symbol">➀ Photo</span> Video Demo 1
+                    </button>
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="video"
+                      data-src="assets/images/work/CCTV3.mp4"
+                      data-caption="Demo deteksi manusia pada VisionGuard. Pengambilan video menggunakan video Note dari WA"
+                    >
+                      <span class="media-symbol">➀ Video</span> Video Demo 2
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PROJECT 04: MONITORING ENERGY -->
+              <article class="project-card" data-category="ml iot">
+                <button
+                  class="project-cover"
+                  type="button"
+                  data-preview-type="image"
+                  data-src="assets/images/work/ENERGY1.jpeg"
+                  data-caption="Rancangan Sistem Monitoring Energy Listrik berbasis IoT."
+                  aria-label="Perbesar gambar untuk melihat"
+                >
+                  <span class="project-cover-fallback"
+                    ><span
+                      ><strong>Monitoring Energy Saving System</strong>Cover
+                      image belum ditambahkan</span
+                    ></span
+                  >
+                  <img
+                    src="assets/images/work/ENERGY1.jpeg"
+                    alt="Dokumentasi deteksi kerusakan jalan menggunakan YOLOv8"
+                    loading="lazy"
+                  />
+                  <span class="project-cover-hint">🔎 Perbesar gambar</span>
+                </button>
+                <div class="project-card-body">
+                  <div class="project-card-topline">
+                    <span class="project-category"
+                      >Ml Based &amp; IoT Integration</span
+                    >
+                    <span class="project-index">04 / 06</span>
+                  </div>
+                  <h3>
+                    Sistem Smart Home Untuk Pemantauan & Penghematan Energi
+                    Listrik Berbasis IoT
+                  </h3>
+                  <p class="project-description">
+                    Sistem ini menggunakan kombinasi antara IoT dari perangkat
+                    ESP32 dan komponen pendukung lainnya seperti Sensor
+                    PZEM-004T serta CT (Current Transformer) yang mana sensor
+                    ini berfungsi untuk membaca arus listrik yang sedang
+                    digunakan, dari sinilah pembacaan dan perhitungan sederhana
+                    dan logical AI dipakai.
+                  </p>
+                  <p class="project-description">
+                    Alat ini bekerja dengan cara membaca berapa KwH listrik yang
+                    digunakan pada masing-masing stop kontak, alat ini juga
+                    dapat diatur dengan batasan Rupiah ataupun KwH listrik rumah
+                    tangga yang berguna untuk membatasi penggunaan yang
+                    penggunanya inginkan dan diatur dari website.
+                  </p>
+                  <div class="project-tech">
+                    <span>YOLOv8</span><span>Python</span><span>Flask</span
+                    ><span>MQTT</span><span>ESP32</span>
+                  </div>
+                  <div class="project-media-list">
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="image"
+                      data-src="assets/images/work/ENERGY2.jpeg"
+                      data-caption="Foto referensi by AI untuk implementasi pembuatan perangkat."
+                    >
+                      <span class="media-symbol">➀ Photo</span> Foto Rancangan
+                      Prototype
+                    </button>
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="image"
+                      data-src="assets/images/work/ENERGY4.jpeg"
+                      data-caption="Final Perakitan Perangkat ESP32 dan komponen lainnya."
+                    >
+                      <span class="media-symbol">➀ Photo</span> Final Perangkat
+                      IoT
+                    </button>
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="video"
+                      data-src="assets/images/work/ENERGY3.mp4"
+                      data-caption="Demo sistem penggunaan website Energy Monitoring System."
+                    >
+                      <span class="media-symbol">➀ Video</span> Video demo
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PROJECT 05: SMARTSYSTEM / IOT -->
+              <article class="project-card" data-category="iot">
+                <button
+                  class="project-cover"
+                  type="button"
+                  data-preview-type="image"
+                  data-src="assets/images/work/SANDAL2.jpeg"
+                  data-caption="Gambaran full dari prototype awal sampai final proyek Smart sandal."
+                  aria-label="Perbesar gambar proyek Smart sandal"
+                >
+                  <span class="project-cover-fallback"
+                    ><span
+                      ><strong>Smart Sandal Berbasis Internet of Things</strong
+                      >Cover image belum ditambahkan</span
+                    ></span
+                  >
+                  <img
+                    src="assets/images/work/SANDAL1.jpeg"
+                    alt="Perancangan prototype perangkat Smart sandal."
+                    loading="lazy"
+                  />
+                  <span class="project-cover-hint">🔎 Perbesar gambar</span>
+                </button>
+                <div class="project-card-body">
+                  <div class="project-card-topline">
+                    <span class="project-category"
+                      >IoT &amp; Health Predictions</span
+                    >
+                    <span class="project-index">05 / 06</span>
+                  </div>
+                  <h3>
+                    Smart Sandal Berbasis Internet of Things Untuk Prediksi
+                    Kesehatan
+                  </h3>
+                  <p class="project-description">
+                    Ini merupakan terobosan baru dalam dunia Teknologi dan juga
+                    kesehatan. Referensi alat ini dibuat mengacu kepada
+                    <i><b>Smart Watch</b></i> yang mana pada saat ini rentang
+                    harganya juga cukup lumayan mahal. Maka dari itu terobosan
+                    dalam bentuk prototype ini hadir sebagai pemantau kesehatan
+                    yang terpasang dari sandal kita dan dapat dibawa
+                    kemana-mana.
+                  </p>
+                  <p class="project-description">
+                    Namun, yang namanya terobosan baru dalam dunia teknologi
+                    masih ada beberapa kekurangan diantaranya adalah perangkat
+                    ini belum dapat terkena air, karena perangkat ini sendiri
+                    masih menggunakan ESP32 yang mana ESP32 jika terkena air
+                    akan menyebabkan error & juga masih terbuka begitu saja
+                    tanpa adanya cover.
+                  </p>
+                  <div class="project-tech">
+                    <span>Microsoft Excel</span><span>Macro / VBA</span
+                    ><span>Data Processing</span>
+                  </div>
+                  <div class="project-media-list">
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="image"
+                      data-src="assets/images/work/SANDAL3.jpeg"
+                      data-caption="Hasil pemasangan sensor ke Smart sandal."
+                    >
+                      <span class="media-symbol">➀ Photo</span> Foto Perangkat
+                    </button>
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="video"
+                      data-src="assets/images/work/SANDAL1.mp4"
+                      data-caption="Video tahap awal pembuatan agar pembacaan sensor dapat tampil kedalam website."
+                    >
+                      <span class="media-symbol">➀ Video</span> Video Demo 1
+                    </button>
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="video"
+                      data-src="assets/images/work/SANDAL2.mp4"
+                      data-caption="Hasil final tampilan website yang dapat membaca masing-masing sensor. Video diambil dari Video Note WhatsApp"
+                    >
+                      <span class="media-symbol">➀ Video</span> Video Demo 2
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- PROJECT 06: DETECTION SOUND / IOT -->
+              <article class="project-card" data-category="iot">
+                <button
+                  class="project-cover"
+                  type="button"
+                  data-preview-type="image"
+                  data-src="assets/images/work/SUARA1.jpeg"
+                  data-caption="Model awal perancangan pendeteksian suara berbasis IoT."
+                  aria-label="Perbesar gambar proyek Deteksi Suara."
+                >
+                  <span class="project-cover-fallback"
+                    ><span
+                      ><strong
+                        >Deteksi suara untuk mengetahui tingkat kebisingan
+                        diruangan perpustakaan kampus.</strong
+                      >Cover image belum ditambahkan</span
+                    ></span
+                  >
+                  <img
+                    src="assets/images/work/SUARA1.jpeg"
+                    alt="Rancangan awal pembuatan pendeteksian suara"
+                    loading="lazy"
+                  />
+                  <span class="project-cover-hint">🔎 Perbesar gambar</span>
+                </button>
+                <div class="project-card-body">
+                  <div class="project-card-topline">
+                    <span class="project-category"
+                      >IoT &amp; Sound Detection
+                    </span>
+                    <span class="project-index">06 / 06</span>
+                  </div>
+                  <h3>
+                    Deteksi suara untuk mengetahui tingkat kebisingan diruangan
+                    perpustakaan kampus
+                  </h3>
+                  <p class="project-description">
+                    Penelitian ini diambil dari sebuah permasalahan yang sering
+                    dialami oleh pustakawan kampus, dimana banyaknya pengunjung
+                    yang berinteraksi satu sama lain membuat suara di ruangan
+                    tersebut menjadi terdengar seperti keramaian. Hal ini
+                    membuat para pengunjung perpus yang lain menjadi terganggu.
+                  </p>
+                  <p class="project-description">
+                    Alat ini menjadi sinyal untuk mengambil frekuensi suara yang
+                    ada di ruangan tersebut dan juga dapat menjadi sebuah
+                    prototype untuk menjadi sebuah saklar pintar. cara kerjanya
+                    adalah, ketika suara didalam ruangan tersebut mencapai
+                    gelombang suara yang sudah ditetapkan maka akan terjadi
+                    pengaktifan otomatis saklar untuk mematikan lampu sebagai
+                    indikasi bahwa suara diruangan tersebut terlalu berisik. Dan
+                    ketika suara sudah meredam maka akan otomatis aktif lagi.
+                  </p>
+                  <div class="project-tech">
+                    <span>Microsoft Excel</span><span>Macro / VBA</span
+                    ><span>Data Processing</span>
+                  </div>
+                  <div class="project-media-list">
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="image"
+                      data-src="assets/images/work/SUARA2.jpeg"
+                      data-caption="Foto Perangkat pendeteksian suara di Perpustakaan."
+                    >
+                      <span class="media-symbol">➀ Photo</span> Foto perangkat 1
+                    </button>
+                    <button
+                      class="project-media-button"
+                      type="button"
+                      data-preview-type="image"
+                      data-src="assets/images/work/SUARA3.jpeg"
+                      data-caption="Gambar bagian dalam perangkat pendeteksian suara."
+                    >
+                      <span class="media-symbol">➀ Photo</span> Foto perangkat 2
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- CONTACT CTA -->
+            <section class="projects-cta" aria-label="Kontak">
+              <div>
+                <h2>Tertarik bekerja sama?</h2>
+                <p>
+                  Hubungi saya untuk diskusi peluang kerja, kolaborasi, atau
+                  pengembangan proyek.
+                </p>
+              </div>
+              <a class="projects-cta-link" href="index.html#contact"
+                >Hubungi Lebih lanjut <span aria-hidden="true">↗</span></a
+              >
+            </section>
+          </div>
+        </section>
+      </main>
+
+      <footer class="projects-footer">
+        <div class="projects-container">
+          © <span id="projectsYear"></span> Allex. Selected work and personal
+          projects.
+        </div>
+      </footer>
+    </div>
+
+    <!-- LIGHTBOX: satu modal dipakai bersama untuk gambar dan video -->
+    <div
+      class="project-lightbox"
+      id="projectLightbox"
+      aria-hidden="true"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Preview dokumentasi proyek"
+    >
+      <button
+        class="project-lightbox-close"
+        id="projectLightboxClose"
+        type="button"
+        aria-label="Tutup preview"
+      >
+        &times;
+      </button>
+      <div class="project-lightbox-inner" id="projectLightboxInner">
+        <img
+          class="project-lightbox-media"
+          id="projectLightboxImage"
+          src=""
+          alt=""
+          hidden
+        />
+        <video
+          class="project-lightbox-media"
+          id="projectLightboxVideo"
+          controls
+          playsinline
+          preload="metadata"
+          hidden
+        ></video>
+        <p class="project-lightbox-caption" id="projectLightboxCaption"></p>
+        <p class="project-lightbox-error" id="projectLightboxError">
+          File dokumentasi tidak ditemukan.
+        </p>
+        <div class="video-sound-notice" id="videoSoundNotice" hidden>
+          <div class="video-sound-message">
+            <span class="sound-icon">🔇</span>
+            <div>
+              <strong>Silent Mode Active</strong>
+              <p>
+                <i
+                  ><b
+                    >Pastikan volume pada batas aman sebelum mengaktifkan
+                    suara.</b
+                  ></i
+                >
+              </p>
+            </div>
+          </div>
+
+          <button type="button" id="enableVideoSound">AKTIFKAN SUARA</button>
+        </div>
+        <p class="project-lightbox-caption" id="projectLightboxCaption"></p>
+        <p class="project-lightbox-error" id="projectLightboxError">
+          File dokumentasi tidak ditemukan. Periksa kembali nilai
+          <code>data-src</code> pada tombol preview.
+        </p>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // Tahun footer
+        const yearElement = document.getElementById("projectsYear");
+        if (yearElement) yearElement.textContent = new Date().getFullYear();
+
+        // Filter kategori proyek
+        const filterButtons = document.querySelectorAll(".projects-filter");
+        const projectCards = document.querySelectorAll(".project-card");
+        const projectsCount = document.getElementById("projectsCount");
+
+        function applyProjectFilter(category) {
+          let visibleCount = 0;
+
+          projectCards.forEach((card) => {
+            const categories = (card.dataset.category || "")
+              .split(/\s+/)
+              .filter(Boolean);
+
+            const show = category === "all" || categories.includes(category);
+
+            card.classList.toggle("is-hidden", !show);
+
+            if (show) visibleCount++;
+          });
+
+          if (projectsCount) {
+            projectsCount.textContent = `${visibleCount} ${
+              visibleCount === 1 ? "project" : "projects"
+            }`;
+          }
+        }
+
+        filterButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            filterButtons.forEach((item) => {
+              const active = item === button;
+              item.classList.toggle("is-active", active);
+              item.setAttribute("aria-pressed", String(active));
+            });
+            applyProjectFilter(button.dataset.filter || "all");
+          });
+        });
+
+        // Siapkan fallback ketika gambar cover belum tersedia
+        document.querySelectorAll(".project-cover").forEach((button) => {
+          const image = button.querySelector("img");
+          if (!image) return;
+          const markLoaded = () => button.classList.add("has-image");
+          const markMissing = () => button.classList.remove("has-image");
+          if (image.complete && image.naturalWidth > 0) markLoaded();
+          image.addEventListener("load", markLoaded);
+          image.addEventListener("error", markMissing);
+        });
+
+        // Elemen lightbox
+        const lightbox = document.getElementById("projectLightbox");
+        const closeButton = document.getElementById("projectLightboxClose");
+        const imagePreview = document.getElementById("projectLightboxImage");
+        const videoPreview = document.getElementById("projectLightboxVideo");
+        const videoSoundNotice = document.getElementById("videoSoundNotice");
+        const enableVideoSound = document.getElementById("enableVideoSound");
+        const caption = document.getElementById("projectLightboxCaption");
+        const errorMessage = document.getElementById("projectLightboxError");
+
+        if (
+          !lightbox ||
+          !closeButton ||
+          !imagePreview ||
+          !videoPreview ||
+          !caption ||
+          !errorMessage
+        ) {
+          console.error(
+            "Project lightbox tidak lengkap. Periksa ID elemen modal di projects.html.",
+          );
+          return;
+        }
+
+        let previouslyFocusedElement = null;
+
+        function openLightbox(type, source, label) {
+          if (!source) return;
+          previouslyFocusedElement = document.activeElement;
+          imagePreview.hidden = true;
+          videoPreview.hidden = true;
+          errorMessage.classList.remove("is-visible");
+          caption.textContent = label || "";
+
+          if (type === "video") {
+            videoPreview.muted = true;
+            videoPreview.volume = 1;
+
+            videoPreview.src = source;
+            videoPreview.hidden = false;
+            videoPreview.load();
+
+            videoSoundNotice.hidden = false;
+
+            videoPreview.addEventListener("error", showFileError, {
+              once: true,
+            });
+          } else {
+            videoSoundNotice.hidden = true;
+
+            imagePreview.alt = label || "Preview dokumentasi proyek";
+            imagePreview.src = source;
+            imagePreview.hidden = false;
+            imagePreview.addEventListener("error", showFileError, {
+              once: true,
+            });
+          }
+
+          enableVideoSound.addEventListener("click", () => {
+            videoPreview.muted = false;
+            videoPreview.volume = 1;
+
+            videoSoundNotice.hidden = true;
+          });
+
+          lightbox.classList.add("is-open");
+          lightbox.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          closeButton.focus();
+        }
+
+        function showFileError() {
+          errorMessage.classList.add("is-visible");
+        }
+
+        function closeLightbox() {
+          lightbox.classList.remove("is-open");
+          lightbox.setAttribute("aria-hidden", "true");
+          videoPreview.pause();
+          videoPreview.removeAttribute("src");
+          videoPreview.load();
+          videoPreview.muted = true;
+          videoSoundNotice.hidden = true;
+          imagePreview.removeAttribute("src");
+          imagePreview.alt = "";
+          imagePreview.hidden = true;
+          videoPreview.hidden = true;
+          errorMessage.classList.remove("is-visible");
+          caption.textContent = "";
+          document.body.style.overflow = "";
+          if (
+            previouslyFocusedElement &&
+            typeof previouslyFocusedElement.focus === "function"
+          ) {
+            previouslyFocusedElement.focus();
+          }
+        }
+
+        // Event delegation: menangani cover dan semua tombol dokumentasi
+        document.addEventListener("click", (event) => {
+          const trigger = event.target.closest("[data-preview-type][data-src]");
+          if (!trigger) return;
+          const type =
+            trigger.dataset.previewType === "video" ? "video" : "image";
+          openLightbox(
+            type,
+            trigger.dataset.src,
+            trigger.dataset.caption || "",
+          );
+        });
+
+        closeButton.addEventListener("click", closeLightbox);
+        lightbox.addEventListener("click", (event) => {
+          if (event.target === lightbox) closeLightbox();
+        });
+        document.addEventListener("keydown", (event) => {
+          if (
+            event.key === "Escape" &&
+            lightbox.classList.contains("is-open")
+          ) {
+            closeLightbox();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
